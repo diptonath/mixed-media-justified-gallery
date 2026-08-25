@@ -385,6 +385,31 @@ class Elementor_Widget extends Widget_Base {
 			)
 		);
 
+		$this->add_responsive_control(
+			'masonry_border_radius',
+			array(
+				'label'      => esc_html__( 'Border Radius (px)', 'mixed-media-justified-gallery' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min'  => 0,
+						'max'  => 50,
+						'step' => 1,
+					),
+				),
+				'default'    => array(
+					'unit' => 'px',
+					'size' => 0,
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .mmjg-gallery-item' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .mmjg-item-inner'   => 'border-radius: {{SIZE}}{{UNIT}};',
+				),
+				'description'=> esc_html__( 'Set rounded corner radius for all gallery images and videos.', 'mixed-media-justified-gallery' ),
+			)
+		);
+
 		$this->end_controls_section();
 
 		// ==========================================
@@ -1116,7 +1141,7 @@ class Elementor_Widget extends Widget_Base {
 								<?php endif; ?>
 								<?php if ( 'yes' === $settings['video_autoplay'] && 'no' === $settings['video_play_on_hover'] && ! empty( $youtube_id ) ) : ?>
 									<iframe 
-										src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $youtube_id ); ?>?autoplay=1&mute=1&controls=0&loop=1&playlist=<?php echo esc_attr( $youtube_id ); ?>&playsinline=1&rel=0&showinfo=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1"
+										src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $youtube_id ); ?>?autoplay=1&mute=1&controls=0&loop=1&playlist=<?php echo esc_attr( $youtube_id ); ?>&playsinline=1&rel=0&showinfo=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1"
 										allow="autoplay; encrypted-media; picture-in-picture"
 										tabindex="-1"
 										aria-hidden="true"

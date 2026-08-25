@@ -60,26 +60,24 @@ mixed-media-justified-gallery/
 
 ## Requirements
 
-| Environment Component | Minimum Version                                                              | Recommended Version   |
-| :-------------------- | :--------------------------------------------------------------------------- | :-------------------- |
-| **WordPress**         | 5.8                                                                          | 6.4 – 6.7+            |
-| **PHP**               | 7.4                                                                          | 8.1, 8.2, 8.3, or 8.4 |
-| **Elementor**         | 3.0.0 (Free or Pro)                                                          | 3.20.0+               |
-| **Browser Support**   | Modern Evergreen (Chrome, Safari, Firefox, Edge, iOS Safari, Android Chrome) | Latest                |
+| Environment Component | Minimum Version | Recommended Version |
+| :--- | :--- | :--- |
+| **WordPress** | 5.8 | 6.4 – 6.7+ |
+| **PHP** | 7.4 | 8.1, 8.2, 8.3, or 8.4 |
+| **Elementor** | 3.0.0 (Free or Pro) | 3.20.0+ |
+| **Browser Support** | Modern Evergreen (Chrome, Safari, Firefox, Edge, iOS Safari, Android Chrome) | Latest |
 
 ---
 
 ## Installation & Setup
 
 ### Option A: Upload via WordPress Admin
-
 1. Download `mixed-media-justified-gallery.zip`.
 2. In WordPress Admin, navigate to **Plugins** → **Add New** → **Upload Plugin**.
 3. Select the zip file and click **Install Now**.
 4. Click **Activate Plugin**.
 
 ### Option B: Manual FTP / SFTP Installation
-
 1. Unzip `mixed-media-justified-gallery.zip`.
 2. Upload the `mixed-media-justified-gallery` folder into your `/wp-content/plugins/` directory.
 3. In WordPress Admin, navigate to **Plugins** → **Installed Plugins** and click **Activate**.
@@ -91,7 +89,6 @@ mixed-media-justified-gallery/
 When editing any page with Elementor, find the **"Mixed Media Justified Gallery"** widget under the General or Pro category.
 
 ### 1. Content Tab
-
 - **Media Items Repeater**:
   - `Media Type`: Image, Self-Hosted Video, YouTube, or Vimeo.
   - `Image / Poster URL`: High-resolution source image or video poster fallback.
@@ -112,7 +109,6 @@ When editing any page with Elementor, find the **"Mixed Media Justified Gallery"
   - `Play on Hover`: Only play when desktop mouse cursor hovers over card.
 
 ### 2. Style Tab
-
 - **Card Styling**: Border radius (0px to 40px), box shadow, hover lift animations.
 - **Overlay & Captions**: Glassmorphic blur, gradient backgrounds, font typography, alignment, and hover transitions.
 - **Lightbox Styles**: Backdrop blur intensity, icon accent colors, and caption positioning.
@@ -124,19 +120,14 @@ When editing any page with Elementor, find the **"Mixed Media Justified Gallery"
 When developing future updates or custom extensions, follow this step-by-step checklist:
 
 ### 1. Updating Widget Controls (`class-gallery-widget.php`)
-
 - Always register controls using Elementor's official `\Elementor\Controls_Manager` constants.
 - Include responsive capabilities by utilizing `add_responsive_control()` instead of `add_control()` for layout dimensions.
 - Sanitize and escape all input settings in `render()` using `sanitize_text_field()`, `esc_url()`, and `intval()`.
 
 ### 2. Frontend JavaScript Lifecycle (`mmjg-frontend.js`)
-
 - Ensure the gallery destroys prior instances when updated inside the Elementor Live Editor:
   ```javascript
-  if (
-    container.mmjgInstance &&
-    typeof container.mmjgInstance.destroy === "function"
-  ) {
+  if (container.mmjgInstance && typeof container.mmjgInstance.destroy === 'function') {
     container.mmjgInstance.destroy();
   }
   container.mmjgInstance = new MixedMediaJustifiedGallery(container);
@@ -144,7 +135,6 @@ When developing future updates or custom extensions, follow this step-by-step ch
 - Always disconnect `ResizeObserver` and `IntersectionObserver` in the `destroy()` method to prevent browser memory leaks.
 
 ### 3. Adding New Media Embed Types (e.g., TikTok, Instagram Reels)
-
 1. Add new media type choice to the repeater control in `class-gallery-widget.php`.
 2. Update regex parser in `class-gallery-widget.php` to extract ID or embed URL.
 3. Update `class-schema-generator.php` to output appropriate `VideoObject` metadata.
@@ -172,20 +162,17 @@ When developing future updates or custom extensions, follow this step-by-step ch
 ## Changelog & Versioning
 
 ### Version 1.2.0
-
 - **Added**: 5-column responsive masonry layout default on desktop screens (>=1180px).
 - **Added**: Elementor Live Editor instance teardown and observer cleanup on widget update.
 - **Improved**: Full compatibility with PHP 8.1–8.4, WordPress 6.7+, and Elementor 3.25+.
 - **Improved**: Enhanced Lightbox item index mapping for mixed media sequences.
 
 ### Version 1.1.0
-
 - **Added**: YouTube (4K) and Vimeo direct URL and ID embed support.
 - **Added**: Schema.org `ImageGallery` and `VideoObject` JSON-LD generator.
 - **Added**: Keyboard navigation (Left/Right arrows, Escape) in Lightbox modal.
 
 ### Version 1.0.0
-
 - Initial production release with mixed image and self-hosted MP4/WebM video support.
 
 ---
